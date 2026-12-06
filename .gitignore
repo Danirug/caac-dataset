@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 *.log
+!baseline-reports/**/*.log
 .DS_Store
 /tmp/
 /reference-architecture-node-review.zip
