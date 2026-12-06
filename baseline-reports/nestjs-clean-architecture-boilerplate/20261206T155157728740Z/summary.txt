@@ -1,0 +1,7 @@
+BASELINE CHECK SUMMARY
+lint: FAIL (known: 14 errors in its own spec files: unbound-method, no-unsafe-member-access)
+typecheck: PASS
+test: PASS
+build: PASS
+working-tree: CLEAN
+Logs saved in /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/baseline-reports/nestjs-clean-architecture-boilerplate/20261206T155157728740Z

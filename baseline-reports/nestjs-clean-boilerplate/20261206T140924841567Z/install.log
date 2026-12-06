@@ -1,0 +1,212 @@
+Command: pnpm install --frozen-lockfile
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate
+
+? Verifying lockfile against supply-chain policies (940 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +756
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: /Users/danirugihen/Library/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 756, reused 215, downloaded 7, added 222
+[WARN] Tarball download average speed 42 KiB/s (size 55 KiB) is below 50 KiB/s: https://registry.npmjs.org/@nestjs/cli/-/cli-11.0.24.tgz (GET)
+Progress: resolved 756, reused 215, downloaded 8, added 222
+Progress: resolved 756, reused 215, downloaded 50, added 265
+Progress: resolved 756, reused 215, downloaded 85, added 299
+Progress: resolved 756, reused 215, downloaded 113, added 327
+Progress: resolved 756, reused 215, downloaded 121, added 336
+Progress: resolved 756, reused 215, downloaded 170, added 385
+Progress: resolved 756, reused 215, downloaded 198, added 412
+Progress: resolved 756, reused 215, downloaded 239, added 453
+Progress: resolved 756, reused 215, downloaded 290, added 505
+Progress: resolved 756, reused 215, downloaded 303, added 518
+Progress: resolved 756, reused 215, downloaded 337, added 552
+Progress: resolved 756, reused 215, downloaded 357, added 572
+Progress: resolved 756, reused 215, downloaded 407, added 622
+Progress: resolved 756, reused 215, downloaded 431, added 646
+Progress: resolved 756, reused 215, downloaded 458, added 673
+Progress: resolved 756, reused 215, downloaded 494, added 709
+[WARN] Tarball download average speed 10 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz (GET)
+Progress: resolved 756, reused 215, downloaded 523, added 738
+Progress: resolved 756, reused 215, downloaded 534, added 749
+Progress: resolved 756, reused 215, downloaded 535, added 749
+Progress: resolved 756, reused 215, downloaded 536, added 751
+Progress: resolved 756, reused 215, downloaded 537, added 752
+Progress: resolved 756, reused 215, downloaded 538, added 753
+Progress: resolved 756, reused 215, downloaded 539, added 753
+Progress: resolved 756, reused 215, downloaded 541, added 756, done
+[WARN] Request took 10980ms: https://registry.npmjs.org/esbuild
+✓ Lockfile passes supply-chain policies (940 entries in 26.6s)
+.../node_modules/protobufjs postinstall$ node scripts/postinstall
+.../node_modules/cpu-features install$ node buildcheck.js > buildcheck.gypi && node-gyp rebuild
+.../node_modules/@swc/core postinstall$ node postinstall.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+.../node_modules/protobufjs postinstall: Done
+.../esbuild@0.18.20/node_modules/esbuild postinstall$ node install.js
+.../node_modules/@swc/core postinstall: Done
+.../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+.../bcrypt@6.0.0/node_modules/bcrypt install$ node-gyp-build
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+.../esbuild@0.18.20/node_modules/esbuild postinstall: Done
+.../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+.../node_modules/cpu-features install: gyp info it worked if it ends with ok
+.../node_modules/cpu-features install: gyp info using node-gyp@12.3.0
+.../node_modules/cpu-features install: gyp info using node@22.23.5 | darwin | arm64
+.../node_modules/cpu-features install: gyp info find Python using Python version 3.12.1 found at "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+.../node_modules/cpu-features install: gyp info spawn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+.../node_modules/cpu-features install: gyp info spawn args [
+.../node_modules/cpu-features install: gyp info spawn args '/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/cpu-features install: gyp info spawn args 'binding.gyp',
+.../node_modules/cpu-features install: gyp info spawn args '-f',
+.../node_modules/cpu-features install: gyp info spawn args 'make',
+.../node_modules/cpu-features install: gyp info spawn args '-I',
+.../node_modules/cpu-features install: gyp info spawn args '/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate/node_modules/.pnpm/cpu-features@0.0.10/node_modules/cpu-features/build/config.gypi',
+.../node_modules/cpu-features install: gyp info spawn args '-I',
+.../node_modules/cpu-features install: gyp info spawn args '/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/cpu-features install: gyp info spawn args '-I',
+.../node_modules/cpu-features install: gyp info spawn args '/Users/danirugihen/Library/Caches/node-gyp/22.23.5/include/node/common.gypi',
+.../node_modules/cpu-features install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/cpu-features install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/cpu-features install: gyp info spawn args '-Dnode_root_dir=/Users/danirugihen/Library/Caches/node-gyp/22.23.5',
+.../node_modules/cpu-features install: gyp info spawn args '-Dnode_gyp_dir=/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/cpu-features install: gyp info spawn args '-Dnode_lib_file=/Users/danirugihen/Library/Caches/node-gyp/22.23.5/<(target_arch)/node.lib',
+.../node_modules/cpu-features install: gyp info spawn args '-Dmodule_root_dir=/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate/node_modules/.pnpm/cpu-features@0.0.10/node_modules/cpu-features',
+.../node_modules/cpu-features install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/cpu-features install: gyp info spawn args '--depth=.',
+.../node_modules/cpu-features install: gyp info spawn args '--no-parallel',
+.../node_modules/cpu-features install: gyp info spawn args '--generator-output',
+.../node_modules/cpu-features install: gyp info spawn args 'build',
+.../node_modules/cpu-features install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/cpu-features install: gyp info spawn args ]
+.../node_modules/cpu-features install: gyp info spawn make
+.../node_modules/cpu-features install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_aarch64_linux_or_android.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_aarch64_macos_or_iphone.o
+.../bcrypt@6.0.0/node_modules/bcrypt install: Done
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_aarch64_windows.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_arm_linux_or_android.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_mips_linux_or_android.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_ppc_linux.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_x86_freebsd.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_x86_linux_or_android.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_x86_macos.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/impl_x86_windows.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/filesystem.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/stack_line_reader.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/string_view.o
+.../node_modules/cpu-features install:   CC(target) Release/obj.target/cpu_features/deps/cpu_features/src/hwcaps.o
+.../node_modules/cpu-features install:   LIBTOOL-STATIC Release/cpu_features.a
+.../node_modules/cpu-features install: libtool: warning: 'impl_aarch64_linux_or_android.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_aarch64_windows.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_arm_linux_or_android.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_mips_linux_or_android.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_ppc_linux.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_x86_freebsd.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_x86_linux_or_android.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_x86_macos.o' has no symbols
+.../node_modules/cpu-features install: libtool: warning: 'impl_x86_windows.o' has no symbols
+.../node_modules/cpu-features install:   CXX(target) Release/obj.target/cpufeatures/src/binding.o
+.../node_modules/cpu-features install: ../src/binding.cc:151:1: warning: cast from 'void (*)(Nan::ADDON_REGISTER_FUNCTION_ARGS_TYPE)' (aka 'void (*)(Local<v8::Object>)') to 'node::addon_register_func' (aka 'void (*)(v8::Local<v8::Object>, v8::Local<v8::Value>, void *)') converts to incompatible function type [-Wcast-function-type-mismatch]
+.../node_modules/cpu-features install:   151 | NODE_MODULE(cpufeatures, init)
+.../node_modules/cpu-features install:       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/cpu-features install: /Users/danirugihen/Library/Caches/node-gyp/22.23.5/include/node/node.h:1277:3: note: expanded from macro 'NODE_MODULE'
+.../node_modules/cpu-features install:  1277 |   NODE_MODULE_X(modname, regfunc, NULL, 0)  // NOLINT (readability/null_usage)
+.../node_modules/cpu-features install:       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/cpu-features install: /Users/danirugihen/Library/Caches/node-gyp/22.23.5/include/node/node.h:1243:7: note: expanded from macro 'NODE_MODULE_X'
+.../node_modules/cpu-features install:  1243 |       (node::addon_register_func) (regfunc),                          \
+.../node_modules/cpu-features install:       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/cpu-features install: 1 warning generated.
+.../node_modules/cpu-features install:   SOLINK_MODULE(target) Release/cpufeatures.node
+.../node_modules/cpu-features install: gyp info ok 
+.../node_modules/cpu-features install: Done
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install$ node install.js
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info it worked if it ends with ok
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info using node-gyp@12.3.0
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info using node@22.23.5 | darwin | arm64
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info find Python using Python version 3.12.1 found at "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args [
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args 'binding.gyp',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-f',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args 'make',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-I',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate/node_modules/.pnpm/ssh2@1.17.0/node_modules/ssh2/lib/protocol/crypto/build/config.gypi',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-I',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-I',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '/Users/danirugihen/Library/Caches/node-gyp/22.23.5/include/node/common.gypi',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dlibrary=shared_library',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dvisibility=default',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dnode_root_dir=/Users/danirugihen/Library/Caches/node-gyp/22.23.5',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dnode_gyp_dir=/Users/danirugihen/Library/pnpm/.tools/pnpm/11.22.0/node_modules/pnpm/dist/node_modules/node-gyp',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dnode_lib_file=/Users/danirugihen/Library/Caches/node-gyp/22.23.5/<(target_arch)/node.lib',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dmodule_root_dir=/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate/node_modules/.pnpm/ssh2@1.17.0/node_modules/ssh2/lib/protocol/crypto',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Dnode_engine=v8',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '--depth=.',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '--no-parallel',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '--generator-output',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args 'build',
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args '-Goutput_dir=.'
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args ]
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn make
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install:   CXX(target) Release/obj.target/sshcrypto/src/binding.o
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install:   SOLINK_MODULE(target) Release/sshcrypto.node
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: gyp info ok 
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: Succeeded in building optional crypto binding
+.../.pnpm/ssh2@1.17.0/node_modules/ssh2 install: Done
+
+dependencies:
++ @nestjs/common 11.2.1
++ @nestjs/config 4.0.4
++ @nestjs/core 11.2.1
++ @nestjs/event-emitter 3.1.0
++ @nestjs/platform-express 11.2.1
++ @nestjs/throttler 6.5.0
++ @thallesp/nestjs-better-auth 2.7.0
++ bcrypt 6.0.0
++ better-auth 1.7.1
++ class-transformer 0.5.1
++ class-validator 0.14.4
++ cookie-parser 1.4.7
++ drizzle-orm 0.45.2
++ helmet 8.3.0
++ jsonwebtoken 9.0.3
++ luxon 3.7.2
++ nestjs-cls 6.2.1
++ pg 8.23.0
++ reflect-metadata 0.2.2
++ rxjs 7.8.2
++ zod 4.4.3
+
+devDependencies:
++ @nestjs/cli 11.0.24
++ @swc/core 1.16.1
++ @testcontainers/postgresql 12.1.0
++ @types/bcrypt 6.0.0
++ @types/cookie-parser 1.4.10
++ @types/express 5.0.6
++ @types/jsonwebtoken 9.0.10
++ @types/luxon 3.7.4
++ @types/node 25.9.5
++ @types/pg 8.23.1
++ @types/supertest 7.2.1
++ @vitest/coverage-v8 4.1.11
++ chokidar 5.0.0
++ drizzle-kit 0.31.10
++ oxfmt 0.64.0
++ oxlint 1.79.0
++ supertest 7.2.2
++ testcontainers 12.1.0
++ typescript 6.0.3
++ unplugin-swc 1.5.11
++ vite-tsconfig-paths 6.1.1
++ vitest 4.1.11
+
+Done in 34s using pnpm v11.22.0
+
+Exit code: 0

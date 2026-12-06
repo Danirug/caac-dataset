@@ -1,0 +1,14 @@
+Command: pnpm exec vitest run --project unit
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate
+
+
+ RUN  v4.1.11 /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate
+
+
+ Test Files  5 passed (5)
+      Tests  13 passed (13)
+   Start at  19:40:09
+   Duration  432ms (transform 364ms, setup 0ms, import 868ms, tests 31ms, environment 0ms)
+
+
+Exit code: 0

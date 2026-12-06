@@ -1,0 +1,9 @@
+Command: yarn run build
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-cqrs-clean-arch-example
+
+yarn run v1.22.22
+$ nest build
+webpack 5.82.1 compiled [1m[32msuccessfully[39m[22m in 1753 ms
+Done in 3.31s.
+
+Exit code: 0

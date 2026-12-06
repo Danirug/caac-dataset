@@ -1,0 +1,23 @@
+Command: npm run test
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-architecture-boilerplate
+
+
+> practica@0.0.1 test
+> jest
+
+PASS src/auth/domain/value-objects/password.spec.ts
+PASS src/auth/domain/value-objects/totp-secret.spec.ts
+PASS src/auth/application/mappers/UserMapper.spec.ts
+PASS src/auth/domain/value-objects/email.spec.ts
+PASS src/auth/entities/user.spec.ts
+PASS src/auth/application/use-cases/A2F/verify-2fa.use-case.spec.ts
+PASS src/auth/application/use-cases/A2F/generate-2fa-secret.use-case.spec.ts
+PASS src/auth/application/use-cases/register/register.use-case.spec.ts
+
+Test Suites: 8 passed, 8 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        3.723 s
+Ran all test suites.
+
+Exit code: 0

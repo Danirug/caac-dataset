@@ -1,0 +1,12 @@
+Command: npm exec -- eslint {src,apps,libs,test}/**/*.ts
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-architecture-boilerplate-rezawr
+
+
+/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-architecture-boilerplate-rezawr/src/main.ts
+  8:45  error  Insert `;`  prettier/prettier
+
+✖ 1 problem (1 error, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+
+Exit code: 1

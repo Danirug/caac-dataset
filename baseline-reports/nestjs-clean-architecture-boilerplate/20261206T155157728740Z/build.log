@@ -1,0 +1,9 @@
+Command: npm run build
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-architecture-boilerplate
+
+
+> practica@0.0.1 build
+> nest build
+
+
+Exit code: 0

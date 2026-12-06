@@ -1,0 +1,8 @@
+Command: yarn run tsc --noEmit
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-cqrs-clean-arch-example
+
+yarn run v1.22.22
+$ '/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-cqrs-clean-arch-example/node_modules/.bin/tsc' --noEmit
+Done in 1.45s.
+
+Exit code: 0

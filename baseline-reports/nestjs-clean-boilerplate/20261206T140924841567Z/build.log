@@ -1,0 +1,11 @@
+Command: pnpm run build
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-clean-boilerplate
+
+$ nest build
+-  TSC  Initializing type checker...
+✔  TSC  Initializing type checker...
+>  TSC  Found 0 issues.
+>  SWC  Running...
+Successfully compiled: 53 files with swc (45.17ms)
+
+Exit code: 0

@@ -1,0 +1,23 @@
+Command: yarn run test
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/nestjs-cqrs-clean-arch-example
+
+yarn run v1.22.22
+$ jest
+PASS src/modules/account/domain/account.spec.ts (5.597 s)
+PASS src/modules/account/application/commands/create-history.handler.spec.ts (5.672 s)
+PASS src/modules/account/application/commands/verify-2fa-token.handler.spec.ts (5.708 s)
+PASS src/modules/account/application/commands/add-account-unsafe.handler.spec.ts (5.92 s)
+PASS src/modules/account/domain/wallet.spec.ts (5.952 s)
+PASS src/modules/account/application/commands/create-wallet.handler.spec.ts (6.091 s)
+PASS src/modules/account/application/commands/open-account.handler.spec.ts (6.109 s)
+PASS src/modules/account/application/commands/transfer.handler.spec.ts (6.104 s)
+PASS src/modules/account/application/commands/lock-account.handler.spec.ts (6.2 s)
+
+Test Suites: 9 passed, 9 total
+Tests:       33 passed, 33 total
+Snapshots:   0 total
+Time:        6.487 s
+Ran all test suites.
+Done in 7.11s.
+
+Exit code: 0

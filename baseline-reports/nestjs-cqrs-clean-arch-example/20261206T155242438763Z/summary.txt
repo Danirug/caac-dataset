@@ -1,0 +1,7 @@
+BASELINE CHECK SUMMARY
+lint: FAIL (known: 77 prettier errors in 10 files, mostly migrations)
+typecheck: PASS
+test: PASS
+build: PASS
+working-tree: CLEAN
+Logs saved in /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/baseline-reports/nestjs-cqrs-clean-arch-example/20261206T155242438763Z
