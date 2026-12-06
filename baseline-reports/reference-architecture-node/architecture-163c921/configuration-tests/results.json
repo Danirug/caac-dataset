@@ -1,6 +1,7 @@
 [
   {
     "case": "allowed-domain-import",
+    "probe_directory": "src/domain",
     "probe_code": "export type { Task } from './task';\n",
     "expected_rules": [],
     "actual_rules": [],
@@ -11,6 +12,7 @@
   },
   {
     "case": "R01",
+    "probe_directory": "src/domain",
     "probe_code": "export type { InMemoryTaskRepository } from '../infrastructure/persistence/in-memory-task-repository';\n",
     "expected_rules": [
       "R01-domain-no-infrastructure"
@@ -25,6 +27,7 @@
   },
   {
     "case": "R02",
+    "probe_directory": "src/domain",
     "probe_code": "export type { CreateTask } from '../application/use-cases/create-task';\n",
     "expected_rules": [
       "R02-domain-no-application"
@@ -39,6 +42,7 @@
   },
   {
     "case": "R03",
+    "probe_directory": "src/application",
     "probe_code": "export type { TaskUseCases } from '../infrastructure/http/routes/task-routes';\n",
     "expected_rules": [
       "R03-application-no-presentation"
@@ -53,6 +57,7 @@
   },
   {
     "case": "R05",
+    "probe_directory": "src/domain",
     "probe_code": "export type { FastifyInstance } from 'fastify';\n",
     "expected_rules": [
       "R05-domain-no-listed-frameworks"
@@ -67,6 +72,7 @@
   },
   {
     "case": "R06",
+    "probe_directory": "src/application",
     "probe_code": "export type { Pool } from 'pg';\n",
     "expected_rules": [
       "R06-inner-no-postgres-client"
@@ -81,6 +87,7 @@
   },
   {
     "case": "unresolved-import",
+    "probe_directory": "src/domain",
     "probe_code": "export { missing } from './__missing_dependency_probe__';\n",
     "expected_rules": [
       "unresolved-imports"

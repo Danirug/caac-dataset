@@ -1,0 +1,31 @@
+Command: npm run coverage
+Working directory: /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node
+
+
+> reference-architecture-node@0.1.0 coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.10 /Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node
+      Coverage enabled with v8
+
+
+ Test Files  9 passed (9)
+      Tests  58 passed (58)
+   Start at  19:35:03
+   Duration  548ms (transform 393ms, setup 0ms, import 633ms, tests 240ms, environment 1ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 138/138 )
+Branches     : 100% ( 37/37 )
+Functions    : 100% ( 63/63 )
+Lines        : 100% ( 138/138 )
+================================================================================
+
+Exit code: 0

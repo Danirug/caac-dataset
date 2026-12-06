@@ -1013,7 +1013,7 @@
             "type-only",
             "import"
           ],
-          "resolved": "node_modules/fastify/fastify.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/fastify/fastify.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1030,7 +1030,7 @@
       "valid": true
     },
     {
-      "source": "node_modules/fastify/fastify.js",
+      "source": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/fastify/fastify.js",
       "followable": false,
       "coreModule": false,
       "couldNotResolve": false,
@@ -1061,7 +1061,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/zod/index.cjs",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/zod/index.cjs",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1077,7 +1077,7 @@
       "valid": true
     },
     {
-      "source": "node_modules/zod/index.cjs",
+      "source": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/zod/index.cjs",
       "followable": false,
       "coreModule": false,
       "couldNotResolve": false,
@@ -1224,7 +1224,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/pg/lib/index.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/pg/lib/index.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1240,7 +1240,7 @@
       "valid": true
     },
     {
-      "source": "node_modules/pg/lib/index.js",
+      "source": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/pg/lib/index.js",
       "followable": false,
       "coreModule": false,
       "couldNotResolve": false,
@@ -1268,7 +1268,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/zod/index.cjs",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/zod/index.cjs",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1314,7 +1314,7 @@
             "type-only",
             "import"
           ],
-          "resolved": "node_modules/fastify/fastify.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/fastify/fastify.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1331,7 +1331,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/zod/index.cjs",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/zod/index.cjs",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1392,7 +1392,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/@fastify/swagger/index.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/@fastify/swagger/index.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1409,7 +1409,7 @@
             "npm",
             "import"
           ],
-          "resolved": "node_modules/@fastify/swagger-ui/index.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/@fastify/swagger-ui/index.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1427,7 +1427,7 @@
             "type-only",
             "import"
           ],
-          "resolved": "node_modules/fastify/fastify.js",
+          "resolved": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/fastify/fastify.js",
           "coreModule": false,
           "followable": false,
           "couldNotResolve": false,
@@ -1443,7 +1443,7 @@
       "valid": true
     },
     {
-      "source": "node_modules/@fastify/swagger/index.js",
+      "source": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/@fastify/swagger/index.js",
       "followable": false,
       "coreModule": false,
       "couldNotResolve": false,
@@ -1460,7 +1460,7 @@
       "valid": true
     },
     {
-      "source": "node_modules/@fastify/swagger-ui/index.js",
+      "source": "../../../../../../../Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node/node_modules/@fastify/swagger-ui/index.js",
       "followable": false,
       "coreModule": false,
       "couldNotResolve": false,
@@ -1546,7 +1546,7 @@
     "totalCruised": 27,
     "totalDependenciesCruised": 68,
     "optionsUsed": {
-      "baseDir": "/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/projects/reference-architecture-node",
+      "baseDir": "/private/var/folders/_h/6v2l8kfx5dq35tnyvw8gqv480000gn/T/caac-rule-check-0b34zqez",
       "combinedDependencies": false,
       "detectImportsInAmbientModules": false,
       "detectJSDocImports": false,
@@ -1566,7 +1566,7 @@
       "outputTo": "-",
       "outputType": "json",
       "preserveSymlinks": false,
-      "rulesFile": "../../rules/reference-architecture-node.dependency-cruiser.cjs",
+      "rulesFile": "/Users/danirugihen/UCL SE /FINAL YEAR 2026/Honours Degree Project /Project /Dev/caac-dataset/rules/reference-architecture-node.dependency-cruiser.cjs",
       "skipAnalysisNotInRules": false,
       "tsConfig": {
         "fileName": "tsconfig.json"
