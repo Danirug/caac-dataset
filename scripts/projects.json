@@ -1,0 +1,83 @@
+{
+  "domain-driven-hexagon": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": ["npm", "exec", "--", "eslint", "{src,apps,libs,tests}/**/*.ts"],
+      "typecheck": ["npm", "exec", "--", "tsc", "--noEmit"],
+      "test": ["npm", "run", "test"],
+      "build": ["npm", "run", "build"]
+    }
+  },
+  "nestjs-clean-architecture-boilerplate": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": ["npm", "exec", "--", "eslint", "{src,apps,libs,test}/**/*.ts"],
+      "typecheck": ["npm", "exec", "--", "tsc", "--noEmit"],
+      "test": ["npm", "run", "test"],
+      "build": ["npm", "run", "build"]
+    },
+    "known_failures": {
+      "lint": "14 errors in its own spec files: unbound-method, no-unsafe-member-access"
+    }
+  },
+  "nestjs-clean-architecture-boilerplate-rezawr": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": ["npm", "exec", "--", "eslint", "{src,apps,libs,test}/**/*.ts"],
+      "typecheck": ["npm", "exec", "--", "tsc", "--noEmit"],
+      "test": ["npm", "run", "test"],
+      "build": ["npm", "run", "build"]
+    },
+    "known_failures": {
+      "lint": "1 prettier error in src/main.ts"
+    }
+  },
+  "nestjs-clean-boilerplate": {
+    "install": ["pnpm", "install", "--frozen-lockfile"],
+    "checks": {
+      "lint": ["pnpm", "run", "lint"],
+      "typecheck": ["pnpm", "exec", "tsc", "--noEmit"],
+      "test": ["pnpm", "exec", "vitest", "run", "--project", "unit"],
+      "build": ["pnpm", "run", "build"]
+    }
+  },
+  "nestjs-cqrs-clean-arch-example": {
+    "install": ["yarn", "install", "--frozen-lockfile"],
+    "checks": {
+      "lint": ["yarn", "run", "eslint", "{src,apps,libs,test}/**/*.ts"],
+      "typecheck": ["yarn", "run", "tsc", "--noEmit"],
+      "test": ["yarn", "run", "test"],
+      "build": ["yarn", "run", "build"]
+    },
+    "known_failures": {
+      "lint": "77 prettier errors in 10 files, mostly migrations"
+    }
+  },
+  "reference-architecture-node": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": ["npm", "run", "lint"],
+      "typecheck": ["npm", "run", "typecheck"],
+      "coverage": ["npm", "run", "coverage"],
+      "build": ["npm", "run", "build"]
+    }
+  },
+  "typescript-clean-architecture": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": ["npm", "run", "lint"],
+      "typecheck": ["npm", "exec", "--", "tsc", "--noEmit"],
+      "test": ["npm", "run", "test"],
+      "build": ["npm", "run", "build"]
+    }
+  },
+  "typescript-microservice-template": {
+    "install": ["npm", "ci"],
+    "checks": {
+      "lint": null,
+      "typecheck": ["npm", "exec", "--", "tsc", "--noEmit"],
+      "test": ["npm", "run", "test"],
+      "build": ["npm", "run", "build"]
+    }
+  }
+}

@@ -2,83 +2,195 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
+
+
+PROBE_NAME = "__caac_rule_probe__.ts"
+
+
+def check_node_version(root):
+    """Stop unless the local Node matches the pinned major version."""
+    pin_path = root / ".nvmrc"
+
+    if not pin_path.is_file():
+        print(f"Node version pin not found: {pin_path}")
+        return False
+
+    required = pin_path.read_text(encoding="utf-8").strip()
+
+    try:
+        found = subprocess.run(
+            ["node", "--version"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as exception:
+        print(f"Could not read the Node version: {exception}")
+        return False
+
+    if found.lstrip("v").split(".")[0] != required.split(".")[0]:
+        print("The pinned Node version is not active.")
+        print(f"  Node version found:    {found}")
+        print(f"  Node version required: v{required}")
+        print(f"Run nvm use in the dataset root, which reads {pin_path}.")
+        return False
+
+    return True
 
 
 def main():
     root = Path(__file__).resolve().parent.parent
-    project = root / "projects" / "reference-architecture-node"
+    catalogue_path = root / "scripts" / "projects.json"
+
+    if not catalogue_path.is_file():
+        print(f"Project catalogue not found: {catalogue_path}")
+        return 1
+
+    catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+
+    def usage(message):
+        """Explain how to call the script and which projects are known."""
+        print(message)
+        print("\nUsage: python3 scripts/test_dependency_rules.py <project>")
+        print("\nKnown projects:")
+
+        for known in catalogue:
+            print(f"  {known}")
+
+        return 1
+
+    if len(sys.argv) != 2:
+        return usage("Exactly one project name is required.")
+
+    project_name = sys.argv[1]
+
+    if project_name not in catalogue:
+        return usage(f"Unknown project: {project_name}")
+
+    if not check_node_version(root):
+        return 1
+
+    project = root / "projects" / project_name
     checker = root / "node_modules" / ".bin" / "depcruise"
     config = root / "rules" / (
-        "reference-architecture-node.dependency-cruiser.cjs"
+        f"{project_name}.dependency-cruiser.cjs"
     )
-    output = root / "baseline-reports" / (
-        "reference-architecture-node"
-    ) / "architecture-163c921" / "configuration-tests"
+    probes_path = root / "rules" / f"{project_name}.probes.json"
+
+    if not (project / "package.json").is_file():
+        print(f"Project package.json not found in {project}")
+        return 1
+
+    if not config.is_file():
+        print(f"Dependency-cruiser configuration not found: {config}")
+        return 1
+
+    if not probes_path.is_file():
+        print(f"Probe cases not found: {probes_path}")
+        return 1
+
+    if not checker.is_file():
+        print(f"depcruise is not installed: {checker}")
+        print("Run npm ci in the dataset root.")
+        return 1
+
+    if not (project / "node_modules").is_dir():
+        print(f"Project dependencies are not installed: {project}")
+        print(f"Run the install command for {project_name} first.")
+        return 1
+
+    cases = json.loads(probes_path.read_text(encoding="utf-8"))
+
+    revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    sha = revision.stdout.strip()[:7]
+
+    architecture = (
+        root / "baseline-reports" / project_name / f"architecture-{sha}"
+    )
+    output = architecture / "configuration-tests"
     output.mkdir(parents=True, exist_ok=True)
 
-    cases = [
-        (
-            "allowed-domain-import",
-            "domain",
-            "export type { Task } from './task';\n",
-            set(),
-        ),
-        (
-            "R01",
-            "domain",
-            "export type { InMemoryTaskRepository } from "
-            "'../infrastructure/persistence/in-memory-task-repository';\n",
-            {"R01-domain-no-infrastructure"},
-        ),
-        (
-            "R02",
-            "domain",
-            "export type { CreateTask } from "
-            "'../application/use-cases/create-task';\n",
-            {"R02-domain-no-application"},
-        ),
-        (
-            "R03",
-            "application",
-            "export type { TaskUseCases } from "
-            "'../infrastructure/http/routes/task-routes';\n",
-            {"R03-application-no-presentation"},
-        ),
-        (
-            "R05",
-            "domain",
-            "export type { FastifyInstance } from 'fastify';\n",
-            {"R05-domain-no-listed-frameworks"},
-        ),
-        (
-            "R06",
-            "application",
-            "export type { Pool } from 'pg';\n",
-            {"R06-inner-no-postgres-client"},
-        ),
-        (
-            "unresolved-import",
-            "domain",
-            "export { missing } from './__missing_dependency_probe__';\n",
-            {"unresolved-imports"},
-        ),
-    ]
+    print(f"Project: {project}")
+    print(f"Baseline commit: {sha}")
+    print(f"Results: {output}", flush=True)
+
+    def cruise(workspace):
+        """Run the configured dependency check over the workspace source."""
+        return subprocess.run(
+            [
+                str(checker),
+                "--config", str(config),
+                "--output-type", "json",
+                "src",
+            ],
+            cwd=workspace,
+            capture_output=True,
+            text=True,
+        )
 
     results = []
 
     with tempfile.TemporaryDirectory(prefix="caac-rule-check-") as directory:
         workspace = Path(directory)
         shutil.copytree(project / "src", workspace / "src")
-        shutil.copy2(project / "tsconfig.json", workspace / "tsconfig.json")
         shutil.copy2(project / "package.json", workspace / "package.json")
+
+        for tsconfig in sorted(project.glob("tsconfig*.json")):
+            shutil.copy2(tsconfig, workspace / tsconfig.name)
+
         (workspace / "node_modules").symlink_to(
             project / "node_modules",
             target_is_directory=True,
         )
 
-        for name, layer, code, expected in cases:
-            probe = workspace / "src" / layer / "__caac_rule_probe__.ts"
+        # Record the unmodified source before any probe is written, so the
+        # probe results are read against a known baseline.
+        baseline = cruise(workspace)
+
+        (architecture / "dependencies.json").write_text(
+            baseline.stdout, encoding="utf-8"
+        )
+        (architecture / "dependencies.stderr.txt").write_text(
+            baseline.stderr, encoding="utf-8"
+        )
+
+        try:
+            report = json.loads(baseline.stdout)
+            summary = report["summary"]
+            baseline_rules = sorted({
+                finding["rule"]["name"]
+                for finding in summary["violations"]
+            })
+            print(f"\nBaseline modules: {summary['totalCruised']}")
+            print(
+                "Baseline dependencies: "
+                f"{summary['totalDependenciesCruised']}"
+            )
+            print(f"Baseline violations: {baseline_rules}", flush=True)
+        except (ValueError, KeyError, TypeError) as exception:
+            print(f"\nCould not read the baseline report: {exception}")
+            print(baseline.stderr)
+            return 1
+
+        for case in cases:
+            name = case["case"]
+            directory_name = case["directory"]
+            code = case["code"]
+            expected = set(case["expected_rules"])
+
+            probe = workspace / directory_name / PROBE_NAME
+
+            if not probe.parent.is_dir():
+                print(f"Probe directory does not exist: {probe.parent}")
+                return 1
 
             if probe.exists():
                 raise RuntimeError(f"Probe filename already exists: {probe}")
@@ -86,17 +198,7 @@ def main():
             probe.write_text(code, encoding="utf-8")
 
             try:
-                run = subprocess.run(
-                    [
-                        str(checker),
-                        "--config", str(config),
-                        "--output-type", "json",
-                        "src",
-                    ],
-                    cwd=workspace,
-                    capture_output=True,
-                    text=True,
-                )
+                run = cruise(workspace)
             finally:
                 probe.unlink()
 
@@ -119,7 +221,7 @@ def main():
                     for finding in violations
                 }
                 analysed = any(
-                    module["source"].endswith("__caac_rule_probe__.ts")
+                    module["source"].endswith(PROBE_NAME)
                     for module in report["modules"]
                 )
             except (ValueError, KeyError, TypeError) as exception:
@@ -136,6 +238,7 @@ def main():
 
             results.append({
                 "case": name,
+                "probe_directory": directory_name,
                 "probe_code": code,
                 "expected_rules": sorted(expected),
                 "actual_rules": sorted(actual),
@@ -156,7 +259,15 @@ def main():
     )
 
     print(f"\nResults saved in {output}")
-    return 0 if all(result["passed"] for result in results) else 1
+
+    passed_count = sum(1 for result in results if result["passed"])
+    print(f"{passed_count} of {len(results)} cases passed")
+
+    if baseline_rules:
+        print("The unmodified source violates the configured rules.")
+        return 1
+
+    return 0 if passed_count == len(results) else 1
 
 
 if __name__ == "__main__":
