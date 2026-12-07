@@ -1,0 +1,62 @@
+[
+  {
+    "case": "allowed-domain-import",
+    "directory": "src/modules/account/domain",
+    "code": "export type { AccountProperties } from './account';\n",
+    "expected_rules": []
+  },
+  {
+    "case": "R01",
+    "directory": "src/modules/account/domain",
+    "code": "export type { AccountRepository } from '../infrastructure/respositories/account.repository';\n",
+    "expected_rules": ["R01-domain-no-infrastructure"]
+  },
+  {
+    "case": "R01-via-path-alias",
+    "directory": "src/modules/account/domain",
+    "code": "export type { AppConfigService } from '@config/app/app.config.service';\n",
+    "expected_rules": ["R01-domain-no-infrastructure"]
+  },
+  {
+    "case": "R02",
+    "directory": "src/modules/account/domain",
+    "code": "export type { TransferCommand } from '../application/commands/transfer.command';\n",
+    "expected_rules": ["R02-domain-no-application"]
+  },
+  {
+    "case": "R03",
+    "directory": "src/modules/account/application",
+    "code": "export type { TransferDto } from '../interface/dto/transfer.dto';\n",
+    "expected_rules": ["R03-application-no-presentation"]
+  },
+  {
+    "case": "R03-via-barrel",
+    "directory": "src/modules/account/application",
+    "code": "export type { TransferDto } from '../interface/dto';\n",
+    "expected_rules": ["R03-application-no-presentation"]
+  },
+  {
+    "case": "R05",
+    "directory": "src/modules/account/domain",
+    "code": "export type { INestApplication } from '@nestjs/common';\n",
+    "expected_rules": ["R05-domain-no-listed-frameworks"]
+  },
+  {
+    "case": "R05-known-edge-from-new-file",
+    "directory": "src/modules/account/domain",
+    "code": "export { AggregateRoot } from '@nestjs/cqrs';\n",
+    "expected_rules": ["R05-domain-no-listed-frameworks"]
+  },
+  {
+    "case": "R06",
+    "directory": "src/modules/account/application",
+    "code": "export type { EntityManager } from '@mikro-orm/postgresql';\n",
+    "expected_rules": ["R06-inner-no-postgres-client"]
+  },
+  {
+    "case": "unresolved-import",
+    "directory": "src/modules/account/domain",
+    "code": "export { missing } from './__missing_dependency_probe__';\n",
+    "expected_rules": ["unresolved-imports"]
+  }
+]

@@ -1,0 +1,378 @@
+[
+  {
+    "type": "dependency",
+    "from": "src/common/errors/account-already-locked.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/account-already-opened.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/account-is-locked.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/already-exists-wallet.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/cannot-transfer-to-same-account.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/insufficient-funds.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/not-enable-2fa.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/not-found-account.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/not-found-wallet.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/common/errors/zero-amount.exception.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/account.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/events/account-locked.event.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/events/account-opened.event.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/events/account-transferred.event.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/events/wallet-created.event.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/factories/account.factory.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/factories/account.factory.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/factories/transaction.factory.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/factories/wallet.factory.ts",
+    "to": "node_modules/@nestjs/common/index.js",
+    "unresolvedTo": "@nestjs/common",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/factories/wallet.factory.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/domain/wallet.ts",
+    "to": "node_modules/@nestjs/cqrs/index.js",
+    "unresolvedTo": "@nestjs/cqrs",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R05-domain-no-listed-frameworks"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/application/commands/create-wallet.handler.ts",
+    "to": "node_modules/@mikro-orm/core/index.js",
+    "unresolvedTo": "@mikro-orm/core",
+    "dependencyTypes": [
+      "npm",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R06-inner-no-postgres-client"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/application/commands/lock-account.handler.ts",
+    "to": "src/common/database/decorators/index.ts",
+    "unresolvedTo": "@common/database/decorators",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R06-inner-no-postgres-client"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/application/commands/open-account.handler.ts",
+    "to": "src/common/database/decorators/index.ts",
+    "unresolvedTo": "@common/database/decorators",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R06-inner-no-postgres-client"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/application/commands/transfer.handler.ts",
+    "to": "src/common/database/decorators/index.ts",
+    "unresolvedTo": "@common/database/decorators",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R06-inner-no-postgres-client"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/modules/account/application/commands/withdraw.handler.ts",
+    "to": "src/common/database/decorators/index.ts",
+    "unresolvedTo": "@common/database/decorators",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-tsconfig",
+      "aliased-tsconfig-paths",
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "R06-inner-no-postgres-client"
+    }
+  }
+]
