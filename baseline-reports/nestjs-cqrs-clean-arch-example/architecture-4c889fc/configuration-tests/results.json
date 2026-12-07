@@ -1,0 +1,158 @@
+[
+  {
+    "case": "allowed-domain-import",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { AccountProperties } from './account';\n",
+    "expected_rules": [],
+    "actual_rules": [],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R01",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { AccountRepository } from '../infrastructure/respositories/account.repository';\n",
+    "expected_rules": [
+      "R01-domain-no-infrastructure"
+    ],
+    "actual_rules": [
+      "R01-domain-no-infrastructure"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R01-via-path-alias",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { AppConfigService } from '@config/app/app.config.service';\n",
+    "expected_rules": [
+      "R01-domain-no-infrastructure"
+    ],
+    "actual_rules": [
+      "R01-domain-no-infrastructure"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R02",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { TransferCommand } from '../application/commands/transfer.command';\n",
+    "expected_rules": [
+      "R02-domain-no-application"
+    ],
+    "actual_rules": [
+      "R02-domain-no-application"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R03",
+    "probe_directory": "src/modules/account/application",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { TransferDto } from '../interface/dto/transfer.dto';\n",
+    "expected_rules": [
+      "R03-application-no-presentation"
+    ],
+    "actual_rules": [
+      "R03-application-no-presentation"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R03-via-barrel",
+    "probe_directory": "src/modules/account/application",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { TransferDto } from '../interface/dto';\n",
+    "expected_rules": [
+      "R03-application-no-presentation"
+    ],
+    "actual_rules": [
+      "R03-application-no-presentation"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R05",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { INestApplication } from '@nestjs/common';\n",
+    "expected_rules": [
+      "R05-domain-no-listed-frameworks"
+    ],
+    "actual_rules": [
+      "R05-domain-no-listed-frameworks"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R05-known-edge-from-new-file",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export { AggregateRoot } from '@nestjs/cqrs';\n",
+    "expected_rules": [
+      "R05-domain-no-listed-frameworks"
+    ],
+    "actual_rules": [
+      "R05-domain-no-listed-frameworks"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "R06",
+    "probe_directory": "src/modules/account/application",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export type { EntityManager } from '@mikro-orm/postgresql';\n",
+    "expected_rules": [
+      "R06-inner-no-postgres-client"
+    ],
+    "actual_rules": [
+      "R06-inner-no-postgres-client"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  },
+  {
+    "case": "unresolved-import",
+    "probe_directory": "src/modules/account/domain",
+    "known_violations_sha256": "aef35ee7d6ba6f0d903448c0515c0f71177341d8590d21c0d228d3942a8d2e49",
+    "probe_code": "export { missing } from './__missing_dependency_probe__';\n",
+    "expected_rules": [
+      "unresolved-imports"
+    ],
+    "actual_rules": [
+      "unresolved-imports"
+    ],
+    "probe_analysed": true,
+    "exit_code": 0,
+    "parse_error": null,
+    "passed": true
+  }
+]
