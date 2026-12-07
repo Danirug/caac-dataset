@@ -1,8 +1,10 @@
 node_modules/
+__pycache__/
 dist/
 .env
 *.log
 !baseline-reports/**/*.log
+!samples/**/validation/**/*.log
 .DS_Store
 /tmp/
 /reference-architecture-node-review.zip

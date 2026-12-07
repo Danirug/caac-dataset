@@ -1,1 +1,1 @@
-sample_id,project,baseline_sha,task_id,patch_path,label,rule_ids,is_tricky,change_size_lines,split,generator_model,rules_version,guide_version,compiles,tests_pass,static_analysis_status,review_status,review_record_path,validation_log_path
+sample_id,project,baseline_sha,task_id,patch_path,label,rule_ids,violation_file,is_tricky,change_size_lines,split,generator_model,rules_version,guide_version,compiles,tests_pass,static_analysis_status,review_status,review_record_path,validation_log_path

@@ -84,11 +84,14 @@ checking and build are its effective gates.
 
 ## Layout
 projects/         git submodules pinned at baseline SHA
-samples/<project>/<task>/   correct.patch, broken-Rxx.patch
+samples/<project>/<task>/   <sample_id>.patch, task.md
+                  neutral sample IDs; file names do not reveal the label
+samples/<project>/<task>/validation/<sample_id>/   validate_sample.py logs and result.json
 labels.csv        one row per violation; compliant samples have rule_id empty
 rules/rules.yaml  canonical rule set R01-R10
 baseline-reports/ build, test and dependency-cruiser output per project
-scripts/          check_baseline.py, test_dependency_rules.py, measure_tokens.py
+scripts/          check_baseline.py, test_dependency_rules.py,
+                  validate_sample.py, measure_tokens.py
 scripts/projects.json   install command and ordered checks per project
 rules/<project>.dependency-cruiser.cjs   dependency rules for that project
 rules/<project>.probes.json   dependency-cruiser probe cases for that project
