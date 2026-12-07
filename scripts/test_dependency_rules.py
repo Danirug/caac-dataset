@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -79,6 +80,20 @@ def main():
     )
     probes_path = root / "rules" / f"{project_name}.probes.json"
 
+    # A project whose aliases point outside src needs those roots copied
+    # too, or its imports cannot resolve in the probe workspace.
+    source_roots = catalogue[project_name].get("source_roots") or ["src"]
+
+    # Pre-existing violations recorded once and committed. This script
+    # never writes this file; regenerating it is a reviewed, manual step.
+    known_path = root / "rules" / f"{project_name}.known-violations.json"
+    known_sha256 = None
+    ignore_known = []
+
+    if known_path.is_file():
+        known_sha256 = hashlib.sha256(known_path.read_bytes()).hexdigest()
+        ignore_known = ["--ignore-known", str(known_path)]
+
     if not (project / "package.json").is_file():
         print(f"Project package.json not found in {project}")
         return 1
@@ -101,6 +116,11 @@ def main():
         print(f"Run the install command for {project_name} first.")
         return 1
 
+    for source_root in source_roots:
+        if not (project / source_root).is_dir():
+            print(f"Source root does not exist: {project / source_root}")
+            return 1
+
     cases = json.loads(probes_path.read_text(encoding="utf-8"))
 
     revision = subprocess.run(
@@ -122,14 +142,34 @@ def main():
     print(f"Baseline commit: {sha}")
     print(f"Results: {output}", flush=True)
 
+    if known_sha256 is None:
+        print("Known violations: none recorded", flush=True)
+    else:
+        print(f"Known violations: {known_path.name}", flush=True)
+        print(f"  sha256 {known_sha256}", flush=True)
+
+    def active_rule_names(violations):
+        """Rule names still in force.
+
+        --ignore-known does not drop a known edge from the report; it
+        re-severities it to "ignore" and excludes it from the exit code.
+        Those edges are recorded evidence, not remaining violations.
+        """
+        return {
+            finding["rule"]["name"]
+            for finding in violations
+            if finding["rule"]["severity"] != "ignore"
+        }
+
     def cruise(workspace):
         """Run the configured dependency check over the workspace source."""
         return subprocess.run(
             [
                 str(checker),
                 "--config", str(config),
+                *ignore_known,
                 "--output-type", "json",
-                "src",
+                *source_roots,
             ],
             cwd=workspace,
             capture_output=True,
@@ -140,7 +180,9 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="caac-rule-check-") as directory:
         workspace = Path(directory)
-        shutil.copytree(project / "src", workspace / "src")
+        for source_root in source_roots:
+            shutil.copytree(project / source_root, workspace / source_root)
+
         shutil.copy2(project / "package.json", workspace / "package.json")
 
         for tsconfig in sorted(project.glob("tsconfig*.json")):
@@ -165,16 +207,26 @@ def main():
         try:
             report = json.loads(baseline.stdout)
             summary = report["summary"]
-            baseline_rules = sorted({
-                finding["rule"]["name"]
-                for finding in summary["violations"]
-            })
+            baseline_rules = sorted(
+                active_rule_names(summary["violations"])
+            )
+            baseline_ignored = len(summary["violations"]) - len(
+                [
+                    finding
+                    for finding in summary["violations"]
+                    if finding["rule"]["severity"] != "ignore"
+                ]
+            )
             print(f"\nBaseline modules: {summary['totalCruised']}")
             print(
                 "Baseline dependencies: "
                 f"{summary['totalDependenciesCruised']}"
             )
-            print(f"Baseline violations: {baseline_rules}", flush=True)
+            print(f"Baseline violations: {baseline_rules}")
+            print(
+                f"Baseline known violations ignored: {baseline_ignored}",
+                flush=True,
+            )
         except (ValueError, KeyError, TypeError) as exception:
             print(f"\nCould not read the baseline report: {exception}")
             print(baseline.stderr)
@@ -216,10 +268,7 @@ def main():
             try:
                 report = json.loads(run.stdout)
                 violations = report["summary"]["violations"]
-                actual = {
-                    finding["rule"]["name"]
-                    for finding in violations
-                }
+                actual = active_rule_names(violations)
                 analysed = any(
                     module["source"].endswith(PROBE_NAME)
                     for module in report["modules"]
@@ -239,6 +288,7 @@ def main():
             results.append({
                 "case": name,
                 "probe_directory": directory_name,
+                "known_violations_sha256": known_sha256,
                 "probe_code": code,
                 "expected_rules": sorted(expected),
                 "actual_rules": sorted(actual),

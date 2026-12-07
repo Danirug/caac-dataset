@@ -43,6 +43,7 @@
   },
   "nestjs-cqrs-clean-arch-example": {
     "install": ["yarn", "install", "--frozen-lockfile"],
+    "source_roots": ["src", "libs"],
     "checks": {
       "lint": ["yarn", "run", "eslint", "{src,apps,libs,test}/**/*.ts"],
       "typecheck": ["yarn", "run", "tsc", "--noEmit"],
