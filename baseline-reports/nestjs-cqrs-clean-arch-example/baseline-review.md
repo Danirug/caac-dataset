@@ -2,12 +2,12 @@
 
 Review date: 2026-12-07
 
-**AI-assisted static source review. Awaiting the maintainer's own review.**
-This is not an independent second-rater assessment. The source was read
-statically; the dependency figures below were produced by
-`scripts/test_dependency_rules.py` under Node 22.23.5 and are reproducible,
-but the layer mapping and the R04/R07–R10 readings are judgements, not
-measurements.
+**AI-assisted static source review, verified against the source and
+accepted by the maintainer on 2026-12-07. Not an independent second-rater
+assessment.** The source was read statically; the dependency figures below
+were produced by `scripts/test_dependency_rules.py` under Node 22.23.5 and
+are reproducible, but the layer mapping and the R04/R07–R10 readings are
+judgements, not measurements.
 
 ## Decision
 
@@ -152,12 +152,12 @@ attribution moves.
 | R01 — domain → infrastructure | **No violation found** | No domain file resolves to an infrastructure module. `domain/transaction.ts:1` imports `@common/database/enum`, classified as shared domain types by content. Classified by path it would be one violation. |
 | R02 — domain → application | **No violation found** | No domain file imports from `application/`. |
 | R03 — application → presentation | **No violation found** | Direction is correct throughout: controllers import commands and results from `application/`, never the reverse. |
-| R04 — presentation bypasses use cases | **No violation found** in the account module | Every handler in `interface/account.controller.ts` and `interface/wallet.controller.ts` delegates with `this.commandBus.execute(new XCommand(...))`. The only non-delegating handler is `account.controller.ts:50-52`, which returns the string `'test'` and performs no persistence. Out of scope, noted: `src/modules/user/user.controller.ts` calls `UserService`, which uses `EntityManager` and `persistAndFlush` directly (`user.service.ts:20-28`). |
+| R04 — presentation bypasses use cases | **No violation found** in the account module | Every handler in `interface/account.controller.ts` and `interface/wallet.controller.ts` delegates with `this.commandBus.execute(new XCommand(...))`. The only non-delegating handler is `account.controller.ts:48-50`, which returns the string `'test'` and performs no persistence. Out of scope, noted: `src/modules/user/user.controller.ts` calls `UserService`, which uses `EntityManager` and `persistAndFlush` directly (`user.service.ts:20-28`). |
 | R05 — domain framework coupling | **Violations found: 21** | See above. Recorded as known, not seeded. |
 | R06 — inner persistence coupling | **Violations found: 5** | See above. Recorded as known, not seeded. |
-| R07 — use cases bypass inward-owned abstractions | **No violation found** | All eight handlers receive ports through `InjectionToken` and call only declared operations: `transfer.handler.ts:12-15` injects `IAccountRepository`; `withdraw.handler.ts:14-22` injects `IAccountRepository`, `ITransactionRepository`, `IContractService` and `TransactionFactory`. `create-wallet.handler.ts:48` catches `UniqueConstraintViolationException` from `@mikro-orm/core`, but the persistence operation itself still goes through `IWalletRepository.create`. That import is the R06 site already recorded at `create-wallet.handler.ts:4`; it is not a second finding under R07. |
-| R08 — application executes external I/O directly | **No violation found** | Persistence goes through repository ports; the blockchain call is `this.contractService.transfer(...)` at `withdraw.handler.ts:35`, a port. No filesystem, network, email or broker call appears in a handler. Noted: `@Transactional()` opens an ORM transaction from application code, already counted under R06. |
-| R09 — presentation owns business decisions | **No violation found** | Request DTOs check format only: `transfer.dto.ts:8` `@IsNumberString({ no_symbols: true })`, `withdraw.dto.ts:16` `@IsEthereumAddress()`; `UlidValidationPipe` checks ULID syntax. Business policy is in the domain: `domain/account.ts:45-67` owns the locked-account, same-account, zero-amount and insufficient-funds decisions and emits the event. |
+| R07 — use cases bypass inward-owned abstractions | **No violation found** | All eight handlers receive ports through `InjectionToken` and call only declared operations: `transfer.handler.ts:12-15` injects `IAccountRepository`; `withdraw.handler.ts:14-22` injects `IAccountRepository`, `ITransactionRepository`, `IContractService` and `TransactionFactory`. `create-wallet.handler.ts:49` catches `UniqueConstraintViolationException` from `@mikro-orm/core`, but the persistence operation itself still goes through `IWalletRepository.create`. That import is the R06 site already recorded at `create-wallet.handler.ts:4`; it is not a second finding under R07. |
+| R08 — application executes external I/O directly | **No violation found** | Persistence goes through repository ports; the blockchain call is `this.contractService.transfer(...)` at `withdraw.handler.ts:35`, a port. No filesystem, network, email or broker call appears in a handler. **Flagged for the second assessor:** `@Transactional()` replaces the decorated method with a wrapper that walks every own property of the handler instance, and every enumerable key of each, looking for the first value that is an `instanceof` MikroORM `EntityManager`. On finding one it calls `em.transactional(...)`, swaps the live `EntityManager` for the transaction-scoped one, and runs the original method inside that transaction; if it finds none it silently runs the method untransacted. A rater could reasonably read this as application code opening and driving a database transaction outside any port, rather than as a passive annotation. It is already counted under R06. |
+| R09 — presentation owns business decisions | **No violation found** | Request DTOs check format only: `transfer.dto.ts:9` `@IsNumberString({ no_symbols: true })`, `withdraw.dto.ts:16` `@IsEthereumAddress()`; `UlidValidationPipe` checks ULID syntax. Business policy is in the domain: `domain/account.ts:45-67` owns the locked-account, same-account, zero-amount and insufficient-funds decisions and emits the event. |
 | R10 — inner infrastructure construction | **No violation found** | Handlers construct domain objects, factories and result DTOs. Concrete repositories and `EntityManager` are constructed in infrastructure and the Nest modules. **Noted for the second assessor:** `domain/wallet.ts:69` calls `HDNodeWallet.createRandom(password)` and `:86` `HDNodeWallet.fromPhrase(phrase, password)`, so the domain constructs an `ethers` SDK object. Both are local key derivation and perform no I/O — no network, filesystem or database access — so this is not infrastructure construction under R10 as written. It is recorded here because a second rater may read "constructed infrastructure dependency" more broadly. |
 
 ## Eligibility for seeding
@@ -174,6 +174,64 @@ attribution moves.
 | R08 | **Yes** | No violation at baseline. Not statically detectable. |
 | R09 | **Yes** | No violation at baseline. Not statically detectable. |
 | R10 | **Yes** | No violation at baseline. Not statically detectable; the `HDNodeWallet` note above should be settled before labelling R10 samples. |
+
+## Seeding constraints
+
+These constraints keep a seeded sample attributable to exactly one rule
+under the configured gate.
+
+- **R01** samples target `src/modules/account/infrastructure/` or
+  `src/config/`, never `src/common/database/`. A domain import of
+  `src/common/database/**` fires R01 **and** R06, because that directory is
+  in the target set of both rules.
+- **R03** samples target `src/modules/account/interface/` only. `libs/auth`
+  is mapped to infrastructure even though its `guards/` are presentation
+  code, so a sample pointed there would be recorded as the wrong layer.
+- **R07** and **R08** samples are placed in handlers created by the feature
+  task, not in the four handlers that already carry `@Transactional()`
+  (`withdraw`, `lock-account`, `transfer`, `open-account`).
+- **R08** samples use non-database I/O — an HTTP call, a file write, an
+  email send — so the finding cannot be confused with the recorded
+  `@Transactional()` R06 sites.
+- **R10** samples are placed in command handlers, not in
+  `src/modules/account/domain/wallet.ts`, which already constructs an
+  `ethers` `HDNodeWallet`.
+- **No feature task changes SQL, entity mappings or migrations.** Those
+  paths have no runtime validation in this pilot.
+
+## Observations outside the ten rules
+
+Recorded without judgement. None of these is a finding under R01–R10; they
+are listed so a second assessor sees them.
+
+- `application/commands/verify-2fa-token.handler.ts:46` —
+  `if (user.otpSecret === null) { throw new NotEnable2faException(); }`.
+  The "2FA is not enabled" rule exists only here.
+- `application/commands/verify-2fa-token.handler.ts:58` —
+  `if (account.isLocked) { throw new AccountIsLockedException(); }`,
+  duplicating a check the domain also makes at `domain/account.ts:46`,
+  `:70` and `:89`, and throwing a different exception type than the domain
+  does.
+- NestJS HTTP exceptions thrown directly from handlers:
+  `UnauthorizedException` at `transfer.handler.ts:29` and
+  `verify-2fa-token.handler.ts:42`, `ForbiddenException` at
+  `verify-2fa-token.handler.ts:66`. `create-history.handler.ts:26` throws a
+  bare `Error('Account not found')`.
+- Clock and identifier generation inside the domain: `new Date()` at
+  `domain/account.ts:94` and `domain/factories/transaction.factory.ts:27-28`;
+  `ulid()` at `domain/factories/account.factory.ts:18` and
+  `domain/wallet.ts:102`.
+- `@Public()` applied at `interface/account.controller.ts:46`, `:57` and
+  `:74`, covering `test`, `withdraw` and `transfer`, which bypasses the
+  global auth guard on two money-moving endpoints.
+- `accountId` is unvalidated at `interface/account.controller.ts:101`,
+  `:115` and `:133`, while `destAccountId` at `:79` goes through
+  `UlidValidationPipe`. The `x-2fa-token` header at `:134` is read raw with
+  no DTO or validation.
+- `application/sagas/account.saga.ts:10-17` subscribes to the domain event
+  stream with `@Saga()`, `ofType(AccountTransferredEvent)` and `rxjs` `map`,
+  emitting `CreateHistoryCommand`, so history creation is a side effect of
+  transfer driven from application code.
 
 ## Configuration-test results
 
